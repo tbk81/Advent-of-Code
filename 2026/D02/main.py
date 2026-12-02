@@ -24,12 +24,27 @@ from AoC_Tools.file_parse import txt_parse
 
 data = txt_parse("D02-input1.txt")
 waypoints = 'roygbv'
+# pos = 0
+# total = 0
+# for c in data[0]:
+#     target = waypoints.index(c)
+#     total += (target - pos) % 6 or 6
+#     pos = target
+#
+# print(total)
+
+# =================== PART 2 =================== #
+counts = {c: data[0].count(c) for c in waypoints}
+
 pos = 0
 total = 0
-for c in data[0]:
-    target = waypoints.index(c)
-    total += (target - pos) % 6 or 6
-    pos = target
+for _ in data[0]:
+    for step in range(6, 0, -1):
+        c = waypoints[(pos + step) % 6]
+        if counts[c] > 0:
+            break
+    counts[c] -= 1
+    total += step
+    pos = waypoints.index(c)
 
 print(total)
-
