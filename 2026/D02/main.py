@@ -22,20 +22,14 @@ A robot with program vvvvvv would travel a total distance of 35.
 
 from AoC_Tools.file_parse import txt_parse
 
-# data = txt_parse("D02-input1.txt")
+data = txt_parse("D02-input1.txt")
 waypoints = 'roygbv'
-way_dict = {
-    'r': 0,
-    'o': 1,
-    'y': 2,
-    'g': 3,
-    'b': 4,
-    'v': 5,
-    }
+pos = 0
+total = 0
+for c in data[0]:
+    target = waypoints.index(c)
+    total += (target - pos) % 6 or 6
+    pos = target
 
-test_data = 'obbvb'
-# total = 0
-# for l in test_data:
-#     total += way_dict[l]
-# print(total)
+print(total)
 
