@@ -34,7 +34,8 @@ way_dict = {
     }
 
 test_data = 'obbvb'
-total = 0
-for l in test_data:
-    total += way_dict[l]
-print(total)
+# total = 0
+# for l in test_data:
+#     total += way_dict[l]
+# print(total)
+
