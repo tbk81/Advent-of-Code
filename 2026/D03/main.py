@@ -41,19 +41,19 @@ This map contains 5 squares (four small and one large):
 """
 from AoC_Tools.file_parse import txt_parse
 
-grid = [line.strip() for line in txt_parse("D03-input1.txt")]
-
-rows = len(grid)
-cols = len(grid[0])
-
-count = 0
-for r in range(rows):
-    for c in range(cols):
-        for s in range(1, min(rows - r, cols - c)):
-            if grid[r][c] == grid[r][c+s] == grid[r+s][c] == grid[r+s][c+s] == "#":
-                count += 1
-
-print(count)
+# grid = [line.strip() for line in txt_parse("D03-input1.txt")]
+#
+# rows = len(grid)
+# cols = len(grid[0])
+#
+# count = 0
+# for r in range(rows):
+#     for c in range(cols):
+#         for s in range(1, min(rows - r, cols - c)):
+#             if grid[r][c] == grid[r][c+s] == grid[r+s][c] == grid[r+s][c+s] == "#":
+#                 count += 1
+#
+# print(count)
 
 # =================== PART 2 =================== #
 """
@@ -116,3 +116,16 @@ This map contains 196 squares:
 #######
 #######
 """
+grid = [line.strip() for line in txt_parse("D03-input2.txt")]
+
+trees = {(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "#"}
+
+count = 0
+for r1, c1 in trees:
+    for r2, c2 in trees:
+        dr, dc = r2 - r1, c2 - c1
+        if dr >= 0 and dc > 0:
+            if (r1 + dc, c1 - dr) in trees and (r2 + dc, c2 - dr) in trees:
+                count += 1
+
+print(count)
